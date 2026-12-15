@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cecília Martin · Hellora Consultoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto: #1a1a1a;
+    --preto-puro: #000000;
+    --cinza-claro: #f0f0f0;
+    --branco: #FFFFFF;
+    --tinta: #1a1a1a;
+    --tinta-suave: #666666;
+    --linha: #e5e5e5;
+    --sombra: 0 10px 28px rgba(26,26,26,0.12);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0; padding:0;}
+  body{font-family:'Jost', sans-serif; background: var(--branco); color: var(--tinta); min-height:100vh; padding-bottom: 90px;}
+  .hero{position:relative; padding: 30px 20px 46px; background: linear-gradient(135deg, #e8e8e8 0%, #fafafa 100%); overflow:hidden; color: var(--tinta);}
+  .hero::after{content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; background: radial-gradient(circle, rgba(26,26,26,0.15) 0%, rgba(26,26,26,0) 70%); border-radius:50%;}
+  .hero::before{content:""; position:absolute; left:-40px; bottom:-80px; width:180px; height:180px; background: radial-gradient(circle, rgba(26,26,26,0.1) 0%, rgba(26,26,26,0) 70%); border-radius:50%;}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2;}
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; opacity:.85; font-weight:500; color: var(--preto);}
+  .nome{font-family:'Fraunces', serif; font-style:italic; font-weight:500; font-size:32px; margin: 4px 0 2px; line-height:1.05;}
+  .sub{font-size:13px; opacity:.9;}
+  .pill{background: rgba(26,26,26,0.1); border:1px solid rgba(26,26,26,0.2); color: var(--preto); border-radius:100px; padding:6px 12px; font-size:12px; backdrop-filter: blur(4px); white-space:nowrap;}
+  .tabs{display:flex; gap:6px; padding: 0 14px; margin-top:-26px; position:relative; z-index:3;}
+  .tab-btn{flex:1; text-align:center; padding:12px 4px; border-radius:16px; background:#fff; border:1px solid var(--linha); font-family:'Jost'; font-size:12.5px; font-weight:500; color: var(--tinta-suave); box-shadow: var(--sombra); cursor:pointer; transition: all .15s ease;}
+  .tab-btn.active{background: linear-gradient(135deg, #1a1a1a, #333333); color: var(--branco); border-color: transparent;}
+  .content{ padding: 22px 16px 10px; max-width:560px; margin:0 auto;}
+  .view{display:none; animation: fade .25s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .section-title{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:20px; margin: 18px 2px 10px; color: var(--preto);}
+  .section-title:first-child{margin-top:0;}
+
+  .treino-switch{display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; margin-bottom:8px;}
+  .treino-chip{flex:0 0 auto; padding:9px 16px; border-radius:100px; font-size:13px; font-weight:500; background: var(--cinza-claro); color: var(--preto); border:1px solid var(--linha); cursor:pointer; white-space:nowrap;}
+  .treino-chip.active{ background: var(--preto-puro); color:#fff; border-color:var(--preto-puro);}
+  .treino-sub{font-size:12.5px; color:var(--tinta-suave); margin: 2px 2px 12px;}
+
+  .card{background:#fff; border:1px solid var(--linha); border-radius:18px; padding:14px 14px 12px; margin-bottom:12px; box-shadow: 0 4px 16px rgba(26,26,26,0.05);}
+  .card-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .ex-nome{font-size:15px; font-weight:500;}
+  .ex-foco{font-size:11.5px; color:var(--preto); background:var(--cinza-claro); border-radius:8px; padding:2px 8px; display:inline-block; margin-top:4px;}
+  .ex-tag{font-size:10.5px; font-weight:600; letter-spacing:.06em; background:var(--preto); color:#fff; border-radius:6px; padding:2px 7px; display:inline-block; margin-top:4px; margin-left:4px;}
+  .check{width:26px; height:26px; border-radius:8px; border:2px solid var(--linha); display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto; transition: all .15s;}
+  .check.done{ background: var(--preto); border-color: var(--preto); }
+  .check.done::after{content:"✓"; color:#fff; font-size:15px; font-weight:600;}
+  .badges{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;}
+  .badge{font-size:11px; padding:4px 9px; border-radius:8px; background:#f5f5f5; color:var(--tinta-suave); font-weight:500;}
+  .load-row{display:flex; align-items:center; gap:8px; margin-top:10px;}
+  .load-row label{font-size:11.5px; color:var(--tinta-suave);}
+  .load-row input{flex:1; border:1px solid var(--linha); border-radius:10px; padding:8px 10px; font-family:'Jost'; font-size:13px; color:var(--tinta);}
+  .load-row input:focus{outline:none; border-color:var(--preto);}
+  .ex-obs{font-size:11.5px; color:var(--tinta-suave); margin-top:8px; line-height:1.45;}
+  .ex-ref{font-size:11px; color:var(--tinta-suave); margin-top:6px;}
+
+  .save-bar{position:sticky; bottom:0; padding: 12px 0 4px; background: linear-gradient(to top, #fff 60%, rgba(255,255,255,0));}
+  .save-btn{width:100%; border:none; padding:15px; border-radius:16px; font-family:'Jost'; font-size:15px; font-weight:500; background: linear-gradient(135deg, #1a1a1a, #333333); color:#fff; cursor:pointer; box-shadow: var(--sombra);}
+  .save-btn:active{transform: scale(.98);}
+  .toast{position:fixed; left:50%; bottom:100px; transform:translateX(-50%) translateY(20px); background:var(--tinta); color:#fff; padding:10px 18px; border-radius:100px; font-size:13px; opacity:0; transition: all .25s; pointer-events:none; z-index:50;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  .guia-item{margin-bottom:14px; padding:12px; background:#f9f9f9; border-radius:12px;}
+  .guia-desc{font-size:13px; color:var(--tinta-suave); line-height:1.6; margin-top:6px;}
+  .guia-parte{margin:8px 0 6px 0; font-weight:500; color:var(--preto); font-size:12px;}
+
+  .rpe-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .rpe-table td{padding:8px 6px; border-bottom:1px solid var(--linha); vertical-align:top;}
+  .rpe-num{width:30px; height:30px; border-radius:8px; background:var(--preto); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px;}
+  .rpe-note{font-size:11.5px; color:var(--tinta-suave); margin-top:10px; line-height:1.5;}
+
+  .week-switch{display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:14px;}
+  .week-chip{flex:0 0 auto; padding:7px 13px; border-radius:100px; font-size:12.5px; background:var(--cinza-claro); color:var(--preto); cursor:pointer;}
+  .week-chip.active{background:var(--preto); color:#fff;}
+  .eval-cat{margin-bottom:14px;}
+  .eval-cat-name{font-size:13.5px; font-weight:500; margin-bottom:6px;}
+  .eval-cat-hint{font-size:11px; color:var(--tinta-suave); margin:-3px 0 6px;}
+  .eval-scale{display:flex; gap:6px;}
+  .eval-dot{flex:1; text-align:center; padding:9px 0; border-radius:10px; border:1px solid var(--linha); font-size:13px; font-weight:500; color:var(--tinta-suave); cursor:pointer;}
+  .eval-dot.active{background:var(--preto); color:#fff; border-color:var(--preto);}
+  textarea.obs{width:100%; border:1px solid var(--linha); border-radius:12px; padding:10px; font-family:'Jost'; font-size:13px; min-height:70px; resize:vertical;}
+  textarea.obs:focus{outline:none; border-color:var(--preto);}
+
+  .perfil-row{display:flex; justify-content:space-between; align-items:center; padding:12px 2px; border-bottom:1px solid var(--linha); font-size:13.5px;}
+  .perfil-row:last-child{border-bottom:none;}
+  .perfil-label{color:var(--tinta-suave);}
+  .perfil-value{font-weight:500; text-align:right;}
+  .peso-edit{display:flex; align-items:center; gap:8px;}
+  .peso-edit input{width:70px; border:1px solid var(--linha); border-radius:10px; padding:6px 8px; font-family:'Jost'; font-size:13.5px; text-align:right;}
+
+  .aviso{background:#f9f9f9; border:1px solid var(--linha); border-left:4px solid var(--preto); border-radius:14px; padding:12px 14px; margin-bottom:12px;}
+  .aviso-topo{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .aviso-titulo{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:17px;}
+  .aviso-tag{font-size:11.5px; font-weight:500; background:var(--preto); color:#fff; border-radius:100px; padding:3px 10px; white-space:nowrap;}
+  .aviso-texto{font-size:12.5px; line-height:1.45; margin-top:6px;}
+
+  /* ── Objetivo, sua semana e meu desempenho ── */
+  .objetivo-linha{font-size:12.5px; line-height:1.45; background:var(--cinza-claro); border-radius:12px; padding:10px 12px; margin-bottom:12px;}
+  .objetivo-linha b{font-weight:600;}
+  .semana-card{background:#fff; border:1.5px solid var(--preto); border-radius:18px; padding:14px; margin-bottom:12px;}
+  .semana-topo{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .semana-titulo{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:18px;}
+  .semana-pct{font-size:11.5px; color:var(--tinta-suave);}
+  .semana-num{display:flex; align-items:baseline; gap:8px; margin-top:6px;}
+  .semana-num .big{font-family:'Fraunces'; font-style:italic; font-weight:600; font-size:36px; line-height:1;}
+  .semana-num .txt{font-size:13px;}
+  .barra{height:8px; border-radius:8px; background:#ececec; margin-top:10px; overflow:hidden; display:flex;}
+  .barra .c{background:var(--preto);}
+  .barra .p{background:#a8a8a8;}
+  .bolinhas{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:4px; margin-top:12px;}
+  .bolinha-item{display:flex; flex-direction:column; align-items:center; gap:5px;}
+  .bolinha{width:28px; height:28px; border-radius:50%; border:2px solid #c8c8c8; background:#fff;}
+  .bolinha.c{background:var(--preto); border-color:var(--preto);}
+  .bolinha.p{background: linear-gradient(90deg, var(--preto) 50%, #fff 50%); border-color:var(--preto);}
+  .bolinha-nome{font-size:10.5px; color:var(--tinta-suave); text-align:center; line-height:1.15;}
+  .legenda{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; font-size:10.5px; color:var(--tinta-suave);}
+  .legenda span{display:flex; align-items:center; gap:4px;}
+  .leg-dot{width:10px; height:10px; border-radius:50%; border:1.5px solid #c8c8c8; display:inline-block;}
+  .leg-dot.c{background:var(--preto); border-color:var(--preto);}
+  .leg-dot.p{background: linear-gradient(90deg, var(--preto) 50%, #fff 50%); border-color:var(--preto);}
+  .leg-sq{width:10px; height:10px; border-radius:3px; display:inline-block;}
+
+  .objetivo-box{background:var(--cinza-claro); border-radius:14px; padding:12px 14px;}
+  .objetivo-eyebrow{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--tinta-suave);}
+  .objetivo-texto{font-size:14px; line-height:1.5; margin-top:4px;}
+  .stats{display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:8px; margin-top:10px;}
+  .stat{background:#f9f9f9; border:1px solid var(--linha); border-radius:14px; padding:12px 6px; text-align:center;}
+  .stat .big{font-family:'Fraunces'; font-style:italic; font-weight:600; font-size:26px; line-height:1;}
+  .stat .lbl{font-size:10.5px; color:var(--tinta-suave); margin-top:5px; line-height:1.25;}
+  .grade{margin-top:14px;}
+  .grade-row{display:grid; grid-template-columns: 52px repeat(3, minmax(0,1fr)); gap:4px; align-items:center; margin-bottom:4px;}
+  .grade-head span{font-size:10px; color:var(--tinta-suave); text-align:center;}
+  .grade-sem{font-size:11.5px; color:var(--tinta);}
+  .grade-sem.atual{font-weight:600;}
+  .cel{height:18px; border-radius:4px; background:#ececec;}
+  .cel.c{background:var(--preto);}
+  .cel.p{background:#a8a8a8;}
+  .cel.f{background:#fff; border:1px dashed #d0d0d0;}
+  .grade-nota{font-size:11px; color:var(--tinta-suave); margin-top:8px; line-height:1.45;}
+
+  /* ── Cecília · Quadro gestacional ── */
+  .gest-card{background: linear-gradient(135deg, #f4f4f4 0%, #ffffff 100%); border:1px solid var(--linha); border-radius:20px; padding:16px 14px 14px; margin-bottom:12px; box-shadow: 0 4px 16px rgba(26,26,26,0.05);}
+  .gest-topo{display:flex; justify-content:space-between; align-items:center; gap:10px;}
+  .gest-eyebrow{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--tinta-suave);}
+  .gest-tri{font-size:11px; font-weight:500; background:var(--preto); color:#fff; border-radius:100px; padding:3px 10px; white-space:nowrap;}
+  .gest-semana{font-family:'Fraunces'; font-style:italic; font-weight:600; font-size:30px; line-height:1.05; margin-top:6px;}
+  .gest-dias{font-size:12.5px; color:var(--tinta-suave); margin-top:2px;}
+  .gest-barra{position:relative; height:8px; border-radius:8px; background:#e6e6e6; margin-top:12px; overflow:hidden;}
+  .gest-barra .fill{position:absolute; left:0; top:0; bottom:0; background:var(--preto); border-radius:8px;}
+  .gest-escala{display:flex; justify-content:space-between; font-size:10px; color:var(--tinta-suave); margin-top:4px;}
+  .gest-bebe{display:flex; align-items:center; gap:14px; margin-top:14px; background:#fff; border:1px solid var(--linha); border-radius:16px; padding:12px;}
+  .gest-emoji{font-size:46px; line-height:1; flex:0 0 auto; width:62px; height:62px; display:flex; align-items:center; justify-content:center; background:var(--cinza-claro); border-radius:50%;}
+  .gest-comp{font-size:13px; color:var(--tinta-suave);}
+  .gest-fruta{font-family:'Fraunces'; font-style:italic; font-weight:500; font-size:19px; line-height:1.15; color:var(--preto);}
+  .gest-medidas{font-size:12px; margin-top:4px;}
+  .gest-obj{font-size:11.5px; color:var(--tinta-suave); margin-top:3px;}
+  .gest-recado{margin-top:12px; border-left:3px solid var(--preto); padding:4px 0 4px 12px;}
+  .gest-recado-tit{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--tinta-suave);}
+  .gest-recado-txt{font-size:13.5px; line-height:1.5; margin-top:3px;}
+  .gest-nav{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px;}
+  .gest-btn{border:1px solid var(--linha); background:#fff; border-radius:100px; padding:7px 14px; font-family:'Jost'; font-size:12.5px; color:var(--preto); cursor:pointer;}
+  .gest-btn:disabled{opacity:.35; cursor:default;}
+  .gest-hoje{font-size:12px; color:var(--tinta-suave); text-decoration:underline; cursor:pointer; background:none; border:none; font-family:'Jost';}
+  .gest-nota{font-size:10.5px; color:var(--tinta-suave); margin-top:10px; line-height:1.4;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow">Hellora Consultoria</div>
+      <div class="nome">Cecília Martin</div>
+      <div class="sub">Ciclo 2 · 3 treinos · 2º trimestre de gestação</div>
+    </div>
+    <div class="pill" id="semanaPill">Semana 1</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab-btn active" data-view="treino">Treino</div>
+  <div class="tab-btn" data-view="guia">Guia</div>
+  <div class="tab-btn" data-view="avaliacao">Avaliação</div>
+  <div class="tab-btn" data-view="perfil">Perfil</div>
+</div>
+
+<div class="content">
+
+  <!-- TREINO -->
+  <div class="view active" id="view-treino">
+    <div class="gest-card" id="gestCard"></div>
+    <div class="objetivo-linha" id="objetivoLinha"></div>
+    <div class="week-switch" id="weekSwitchTreino"></div>
+    <div class="semana-card" id="semanaCard"></div>
+    <div class="aviso" id="avisoProgressao"></div>
+    <div class="treino-switch" id="treinoSwitch"></div>
+    <div class="treino-sub" id="treinoSub"></div>
+    <div id="exList"></div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarTreino">Salvar treino</button>
+    </div>
+  </div>
+
+  <!-- GUIA -->
+  <div class="view" id="view-guia">
+    <div class="section-title">Escala de Intensidade — RPE</div>
+    <table class="rpe-table">
+      <tr><td><div class="rpe-num">8</div></td><td>Sobrariam cerca de 2 repetições — esforço alto. <b>Neste ciclo, não passe daqui.</b></td></tr>
+      <tr><td><div class="rpe-num">7</div></td><td>Sobrariam cerca de 3 repetições — esforço moderado. Ainda dá para falar frases curtas.</td></tr>
+      <tr><td><div class="rpe-num">6</div></td><td>Sobrariam 4 ou mais repetições — esforço confortável. É a faixa principal dos seus treinos.</td></tr>
+      <tr><td><div class="rpe-num">5</div></td><td>Esforço leve — usado no Core e no cardio.</td></tr>
+    </table>
+    <div class="rpe-note">
+      <b>Teste da fala:</b> durante o treino, você precisa conseguir conversar. Se não der, diminua a carga ou o ritmo.<br><br>
+      <b>Respiração:</b> solte o ar na hora do esforço e nunca prenda a respiração para levantar a carga. Isso protege o abdômen e o assoalho pélvico.<br><br>
+      <b>Cargas:</b> neste ciclo a meta é manter, não aumentar. Suba só se a série ficar fácil demais.<br><br>
+      <b>Dias de pouca energia:</b> faça o Core + o cardio leve. Treino no seu ritmo também conta.<br><br>
+      <b>Pare e me avise</b> se sentir tontura, falta de ar fora do normal, dor ou sangramento. Siga sempre a liberação do seu obstetra.
+    </div>
+
+    <div class="section-title">Guia de Execução</div>
+    <div id="guiaList"></div>
+  </div>
+
+  <!-- AVALIAÇÃO -->
+  <div class="view" id="view-avaliacao">
+    <div class="section-title">Meu desempenho</div>
+    <div class="card" id="desempenho"></div>
+
+    <div class="section-title">Avaliação semanal</div>
+    <div class="week-switch" id="weekSwitch"></div>
+    <div id="evalCats"></div>
+    <div class="eval-cat">
+      <div class="eval-cat-name">Observações da semana</div>
+      <textarea class="obs" id="evalObs" placeholder="Como foi a semana? Como você e o bebê estão? Enjoo, cansaço, algum desconforto? Novidades da consulta?"></textarea>
+    </div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarAvaliacao">Salvar avaliação</button>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="view" id="view-perfil">
+    <div class="section-title">Perfil</div>
+    <div class="card">
+      <div class="perfil-row"><span class="perfil-label">Nome completo</span><span class="perfil-value">Cecília Oliveira Martin</span></div>
+      <div class="perfil-row"><span class="perfil-label">Idade</span><span class="perfil-value">30 anos</span></div>
+      <div class="perfil-row"><span class="perfil-label">Altura</span><span class="perfil-value">164 cm</span></div>
+      <div class="perfil-row">
+        <span class="perfil-label">Peso atual</span>
+        <span class="peso-edit"><input type="number" id="pesoInput" step="0.1"> kg</span>
+      </div>
+      <div class="perfil-row"><span class="perfil-label">Cintura</span><span class="perfil-value">77 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Quadril</span><span class="perfil-value">95 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Coxa</span><span class="perfil-value">66 cm</span></div>
+      <div class="perfil-row"><span class="perfil-label">Bíceps</span><span class="perfil-value">29 cm</span></div>
+    </div>
+    <div class="section-title">Objetivo</div>
+    <div class="card">
+      <div style="font-size:13.5px; line-height:1.5;"><b>Manter o corpo forte e ativo durante a gestação</b>, para você e para o bebê.<br><br>Metas do Ciclo 2: <b>costas e glúteo fortes</b> para segurar a lombar conforme a barriga cresce, <b>core e respiração</b> para proteger o abdômen e o assoalho pélvico, e <b>joelhos protegidos</b>.<br><br>Estrutura da semana: Treino A (pernas e glúteo) → Treino B (costas, peito, ombros e braços) → Treino C (posterior, glúteo e costas).</div>
+    </div>
+    <div class="section-title">Protocolo Personalizado</div>
+    <div class="card">
+      <div style="font-size:13.5px; line-height:1.5;">
+        <b>Início de todos os treinos:</b> Fortalecimento de Core adaptado para a gestação (Respiração Diafragmática sentada, Bird Dog e Glute Squeeze em pé, 2 séries de cada), sem deitar de barriga para cima.<br><br>
+        <b>Intensidade:</b> RPE 6-7, sempre conseguindo conversar. Sem prender a respiração.<br><br>
+        <b>Descanso:</b> 60-90 seg nos exercícios principais e 45-60 seg nos isolados. Se cansar mais rápido, aumente o descanso sem culpa.<br><br>
+        <b>Cardio:</b> 15 min leves de bike ou caminhada inclinada no fim de cada treino.<br><br>
+        <b>A partir da semana 9:</b> Leg Press com amplitude menor e, se o equilíbrio ficar ruim, Afundo no Smith no lugar do Búlgaro.<br><br>
+        <b>Hidratação:</b> leve a garrafinha e beba aos goles entre as séries. Prefira horários mais frescos.
+      </div>
+    </div>
+    <div class="save-bar">
+      <button class="save-btn" id="btnSalvarPerfil">Salvar peso</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Salvo!</div>
+
+<script>
+const OBJETIVO_CICLO = "Manter a força e a disposição no 2º trimestre, com costas e glúteo fortes para proteger a lombar.";
+
+/* ── Quadro gestacional: 16 semanas completas em 11/12/2026 ── */
+const GEST_BASE = new Date(2026, 11, 11); /* mês começa em 0: 11 = dezembro */
+const GEST_BASE_SEMANAS = 16;
+const BEBE = {
+  16:{fruta:"um abacate", emoji:"🥑", cm:"11,6", peso:"100 g", obj:"Pesa mais ou menos uma barra de chocolate.", recado:"Bem-vinda ao 2º trimestre! Costuma ser a fase com mais disposição, então é a melhor hora para treinar com constância."},
+  17:{fruta:"uma cebola", emoji:"🧅", cm:"13", peso:"140 g", obj:"", recado:"Hidratação também é treino: leve a garrafinha e beba aos goles entre as séries."},
+  18:{fruta:"um pimentão", emoji:"🫑", cm:"14,2", peso:"190 g", obj:"Pesa mais ou menos um celular.", recado:"Por volta desta fase, muitas mamães começam a sentir o bebê mexer. Me conta quando acontecer!"},
+  19:{fruta:"uma manga", emoji:"🥭", cm:"15,3", peso:"240 g", obj:"Pesa mais ou menos um pacote de café de 250 g.", recado:"Dia de pouca energia? Faça o Core e o cardio leve. Treino no seu ritmo também conta."},
+  20:{fruta:"uma banana", emoji:"🍌", cm:"25,6", peso:"300 g", obj:"Pesa mais ou menos uma lata de refrigerante.", recado:"Metade do caminho! Glúteo e costas fortes são seus maiores aliados contra a dor na lombar."},
+  21:{fruta:"uma cenoura", emoji:"🥕", cm:"26,7", peso:"360 g", obj:"", recado:"Repare na respiração: solte o ar na hora do esforço. Isso protege o abdômen e o assoalho pélvico."},
+  22:{fruta:"um pepino grande", emoji:"🥒", cm:"27,8", peso:"430 g", obj:"Pesa mais ou menos uma bola de futebol.", recado:"A barriga está crescendo: no Leg Press, desça só até onde os joelhos não encostam nela."},
+  23:{fruta:"um grapefruit", emoji:"🍊", cm:"28,9", peso:"500 g", obj:"", recado:"Use um tênis firme no treino: o equilíbrio muda conforme a barriga cresce."},
+  24:{fruta:"uma espiga de milho", emoji:"🌽", cm:"30", peso:"600 g", obj:"Pesa um pouco mais que uma garrafinha de água de 500 ml.", recado:"Dias quentes pedem roupa leve e horários mais frescos. Treino bom é treino confortável."},
+  25:{fruta:"um brócolis grande", emoji:"🥦", cm:"34,6", peso:"660 g", obj:"", recado:"Se o Búlgaro ficar instável, troque pelo Afundo no Smith. Segurança em primeiro lugar."},
+  26:{fruta:"um pé de alface", emoji:"🥬", cm:"35,6", peso:"760 g", obj:"", recado:"Cansou mais rápido? É normal nesta fase. Aumente o descanso entre as séries, sem culpa."},
+  27:{fruta:"um repolho", emoji:"🥬", cm:"36,6", peso:"875 g", obj:"", recado:"Última semana do 2º trimestre! Me conta na avaliação como você está se sentindo."},
+  28:{fruta:"uma berinjela", emoji:"🍆", cm:"37,6", peso:"1 kg", obj:"Pesa mais ou menos um pacote de arroz de 1 kg.", recado:"Começa o 3º trimestre. Seguimos juntas, adaptando o treino ao que o seu corpo pedir."},
+  29:{fruta:"uma abóbora", emoji:"🎃", cm:"38,6", peso:"1,2 kg", obj:"", recado:"Postura em pé: ombros para trás e para baixo, como no final do Face Pull."},
+  30:{fruta:"um coco", emoji:"🥥", cm:"39,9", peso:"1,3 kg", obj:"", recado:"Caminhar continua sendo um ótimo aliado. Movimento todo dia, no seu ritmo."},
+  31:{fruta:"um abacaxi", emoji:"🍍", cm:"41,1", peso:"1,5 kg", obj:"", recado:"A respiração diafragmática também ajuda a relaxar antes de dormir. Experimenta!"},
+  32:{fruta:"um melão", emoji:"🍈", cm:"42,4", peso:"1,7 kg", obj:"", recado:"Treinos mais leves são esperados daqui para frente. O importante é continuar se movendo."},
+  33:{fruta:"um abacaxi grande", emoji:"🍍", cm:"43,7", peso:"1,9 kg", obj:"", recado:"Ouça o seu corpo: sentiu algo diferente do habitual, pare e me avise."},
+  34:{fruta:"um melão grande", emoji:"🍈", cm:"45", peso:"2,1 kg", obj:"Pesa mais ou menos uma garrafa de refrigerante de 2 litros.", recado:"Alongue com suavidade: o corpo está mais flexível, então nada de forçar a amplitude."},
+  35:{fruta:"um mamão formosa", emoji:"🍈", cm:"46,2", peso:"2,4 kg", obj:"", recado:"Respiração e Glute Squeeze podem virar rotina diária, até fora da academia."},
+  36:{fruta:"uma alface-romana", emoji:"🥬", cm:"47,4", peso:"2,6 kg", obj:"", recado:"Reta final! Siga as orientações do seu obstetra sobre o treino nestas semanas."},
+  37:{fruta:"um maço de acelga", emoji:"🥬", cm:"48,6", peso:"2,9 kg", obj:"", recado:"Cada movimento agora também é preparo para o parto e para a recuperação depois."},
+  38:{fruta:"uma abóbora-moranga", emoji:"🎃", cm:"49,8", peso:"3,1 kg", obj:"", recado:"Descanse sempre que precisar. Você já fez muito por você e pelo bebê."},
+  39:{fruta:"uma melancia pequena", emoji:"🍉", cm:"50,7", peso:"3,3 kg", obj:"", recado:"Quase lá! Movimentos leves e muita calma."},
+  40:{fruta:"uma melancia", emoji:"🍉", cm:"51,2", peso:"3,5 kg", obj:"", recado:"Semana 40! Que essa chegada seja linda. Estou torcendo muito por vocês!"}
+};
+
+function idadeGestacional(){
+  const hoje = new Date();
+  const h = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+  const dias = Math.round((h - GEST_BASE) / 86400000);
+  const total = GEST_BASE_SEMANAS * 7 + dias;
+  return {semanas: Math.floor(total / 7), dias: ((total % 7) + 7) % 7};
+}
+
+let gestVendo = null;
+
+function renderGestacao(){
+  const ig = idadeGestacional();
+  const atual = Math.min(40, Math.max(16, ig.semanas));
+  if (gestVendo === null) gestVendo = atual;
+  const w = gestVendo;
+  const b = BEBE[w];
+  const ehHoje = w === atual;
+  const tri = w <= 27 ? "2º trimestre" : "3º trimestre";
+  let titulo, dias;
+  if (ehHoje && ig.semanas >= 16 && ig.semanas <= 40){
+    titulo = `${ig.semanas} semanas` + (ig.dias ? ` e ${ig.dias} dia${ig.dias > 1 ? 's' : ''}` : '');
+    const faltam = 40 - ig.semanas;
+    dias = faltam > 0 ? `Faltam cerca de ${faltam} semana${faltam > 1 ? 's' : ''} para a semana 40` : 'Chegou a semana 40!';
+  } else {
+    titulo = `Semana ${w}`;
+    dias = w > atual ? 'Uma espiada no que vem por aí' : 'Uma olhada no caminho até aqui';
+  }
+  const pct = Math.min(100, w / 40 * 100);
+  document.getElementById('gestCard').innerHTML = `
+    <div class="gest-topo">
+      <div class="gest-eyebrow">${ehHoje ? 'Sua gestação hoje' : 'Sua gestação'}</div>
+      <div class="gest-tri">${tri}</div>
+    </div>
+    <div class="gest-semana">${titulo}</div>
+    <div class="gest-dias">${dias}</div>
+    <div class="gest-barra"><div class="fill" style="width:${pct}%"></div></div>
+    <div class="gest-escala"><span>0</span><span>13</span><span>27</span><span>40 sem</span></div>
+    <div class="gest-bebe">
+      <div class="gest-emoji" aria-hidden="true">${b.emoji}</div>
+      <div>
+        <div class="gest-comp">Seu bebê está do tamanho de</div>
+        <div class="gest-fruta">${b.fruta}</div>
+        <div class="gest-medidas">≈ ${b.cm} cm · ≈ ${b.peso}</div>
+        ${b.obj ? `<div class="gest-obj">${b.obj}</div>` : ''}
+      </div>
+    </div>
+    <div class="gest-recado">
+      <div class="gest-recado-tit">Recadinho da Hellora</div>
+      <div class="gest-recado-txt">${b.recado}</div>
+    </div>
+    <div class="gest-nav">
+      <button class="gest-btn" id="gestPrev" ${w <= 16 ? 'disabled' : ''}>‹ Sem ${w - 1}</button>
+      ${ehHoje ? '' : '<button class="gest-hoje" id="gestHoje">Voltar para hoje</button>'}
+      <button class="gest-btn" id="gestNext" ${w >= 40 ? 'disabled' : ''}>Sem ${w + 1} ›</button>
+    </div>
+    <div class="gest-nota">Medidas médias aproximadas: até a semana 19, da cabeça ao bumbum; a partir da 20, da cabeça aos pés. Cada bebê tem o seu ritmo, e quem acompanha de verdade é o seu obstetra.</div>`;
+  document.getElementById('gestPrev').addEventListener('click', ()=>{ if (gestVendo > 16){ gestVendo--; renderGestacao(); } });
+  document.getElementById('gestNext').addEventListener('click', ()=>{ if (gestVendo < 40){ gestVendo++; renderGestacao(); } });
+  const hj = document.getElementById('gestHoje');
+  if (hj) hj.addEventListener('click', ()=>{ gestVendo = atual; renderGestacao(); });
+}
+
+const CORE_HELLORA = {slug:"core", nome:"Fortalecimento de Core", isCore:true, subItems:[
+  {slug:"respiracao-diafragmatica", nome:"Respiração Diafragmática (sentada)", series:2, reps:"8 respirações"},
+  {slug:"bird-dog", nome:"Bird Dog", series:2, reps:"8 cada lado"},
+  {slug:"glute-squeeze", nome:"Glute Squeeze (em pé)", series:2, reps:"10 (3 seg de contração)"}
+]};
+
+const TREINOS = {
+  "A": {
+    label: "Treino A",
+    curto: "Treino A",
+    sub: "Pernas e glúteo",
+    exercicios: [
+      CORE_HELLORA,
+      {slug:"agachamento-smith", nome:"Agachamento Smith", foco:"Quadríceps / glúteo", series:3, reps:"10", descanso:"60-90 seg", rpe:"6-7", load:true, ref:"20", obs:"Joelhos sempre na direção dos pés."},
+      {slug:"leg-press", nome:"Leg Press", foco:"Quadríceps / glúteo", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, ref:"60", obs:"A partir da semana 9: desça menos, sem os joelhos encostarem na barriga."},
+      {slug:"cadeira-extensora", nome:"Cadeira Extensora", foco:"Quadríceps", series:3, reps:"12", descanso:"60 seg", rpe:"6-7", load:true, ref:"15"},
+      {slug:"cadeira-abdutora", nome:"Cadeira Abdutora", foco:"Glúteo — lateral", series:3, reps:"15", descanso:"60 seg", rpe:"6-7", load:true, ref:"25"},
+      {slug:"pull-through", nome:"Pull-through na Polia", foco:"Glúteo / posterior", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, tag:"NOVO", obs:"Entra no lugar da Elevação Pélvica. Veja a execução na aba Guia."},
+      {slug:"pallof-press", nome:"Pallof Press", foco:"Core — estabilidade", series:2, reps:"10 cada lado", descanso:"45 seg", rpe:"6-7", load:true},
+      {slug:"cardio-liss-a", nome:"Cardio LISS — 15 min", foco:"Bike ou caminhada inclinada", series:1, reps:"15 min", descanso:"—", rpe:"5-6", obs:"Ritmo leve, conseguindo conversar."}
+    ]
+  },
+  "B": {
+    label: "Treino B",
+    curto: "Treino B",
+    sub: "Costas, peito, ombros e braços",
+    exercicios: [
+      CORE_HELLORA,
+      {slug:"puxada-aberta", nome:"Puxada Aberta", foco:"Costas", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, ref:"26"},
+      {slug:"remada-baixa-triangulo", nome:"Remada Baixa (triângulo)", foco:"Costas", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, ref:"20"},
+      {slug:"supino-maquina", nome:"Supino Máquina", foco:"Peito", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, ref:"10"},
+      {slug:"crucifixo-invertido-maquina", nome:"Crucifixo Invertido Máquina", foco:"Ombro posterior / postura", series:3, reps:"12", descanso:"60 seg", rpe:"6-7", load:true, ref:"12.5"},
+      {slug:"face-pull", nome:"Face Pull", foco:"Ombro posterior / postura", series:3, reps:"15", descanso:"60 seg", rpe:"6-7", load:true, tag:"NOVO"},
+      {slug:"elevacao-lateral", nome:"Elevação Lateral (sentada)", foco:"Ombro — lateral", series:2, reps:"12", descanso:"60 seg", rpe:"6-7", load:true, tag:"NOVO"},
+      {slug:"rosca-martelo", nome:"Rosca Martelo", foco:"Bíceps", series:2, reps:"12", descanso:"60 seg", rpe:"6-7", load:true},
+      {slug:"triceps-polia", nome:"Tríceps na Polia", foco:"Tríceps", series:2, reps:"12", descanso:"60 seg", rpe:"6-7", load:true},
+      {slug:"prancha-lateral", nome:"Prancha Lateral", foco:"Core — lateral", series:2, reps:"20 seg cada lado", descanso:"45 seg", rpe:"6-7", obs:"Comece com os joelhos apoiados."},
+      {slug:"cardio-liss-b", nome:"Cardio LISS — 15 min", foco:"Bike ou caminhada inclinada", series:1, reps:"15 min", descanso:"—", rpe:"5-6", obs:"Ritmo leve, conseguindo conversar."}
+    ]
+  },
+  "C": {
+    label: "Treino C",
+    curto: "Treino C",
+    sub: "Posterior, glúteo e costas",
+    exercicios: [
+      CORE_HELLORA,
+      {slug:"stiff-halteres", nome:"Stiff com Halteres", foco:"Posterior de coxa / glúteo", series:3, reps:"12", descanso:"60-90 seg", rpe:"6-7", load:true, tag:"NOVO", obs:"Costas retas o tempo todo."},
+      {slug:"cadeira-flexora", nome:"Cadeira Flexora (sentada)", foco:"Posterior de coxa", series:3, reps:"12", descanso:"60 seg", rpe:"6-7", load:true, tag:"NOVO"},
+      {slug:"agachamento-bulgaro", nome:"Agachamento Búlgaro (com apoio)", foco:"Quadríceps / glúteo", series:2, reps:"10 cada perna", descanso:"60-90 seg", rpe:"6-7", load:true, tag:"NOVO", obs:"Sempre com uma mão em um apoio fixo. Se o equilíbrio ficar ruim: Afundo no Smith."},
+      {slug:"coice-polia", nome:"Coice na Polia", foco:"Glúteo", series:3, reps:"12 cada perna", descanso:"60 seg", rpe:"6-7", load:true, tag:"NOVO"},
+      {slug:"remada-unilateral", nome:"Remada Unilateral (halter)", foco:"Costas", series:3, reps:"12 cada braço", descanso:"60 seg", rpe:"6-7", load:true, tag:"NOVO"},
+      {slug:"cardio-liss-c", nome:"Cardio LISS — 15 min", foco:"Bike ou caminhada inclinada", series:1, reps:"15 min", descanso:"—", rpe:"5-6", obs:"Ritmo leve, conseguindo conversar."}
+    ]
+  }
+};
+
+/* Ordem das bolinhas e das colunas do desempenho */
+const ORDEM = ["A","B","C"];
+/* Completo = todos os itens marcados. Parcial = pelo menos 1. Para afrouxar, troque 1 por 0.8 */
+const LIMITE_COMPLETO = 1;
+
+const GUIA = {
+  "respiracao-diafragmatica": {pos:"Sentada com a coluna alta, pés no chão, uma mão no peito e outra na barriga.", mec:"Inspire pelo nariz deixando a BARRIGA subir (não as costelas). Solte o ar devagar pela boca, sentindo a barriga e o assoalho pélvico subirem levemente.", dica:"O peito quase não se mexe: quem trabalha é a barriga. Sentada, sem precisar deitar de barriga para cima."},
+  "bird-dog": {pos:"Quatro apoios: mãos embaixo dos ombros, joelhos embaixo do quadril, coluna reta.", mec:"Estenda o braço e a perna do lado oposto ao mesmo tempo, segure 2 seg e volte. Alterne os lados.", dica:"Quadril parado, sem girar. A barriga não pode 'cair' em direção ao chão."},
+  "glute-squeeze": {pos:"Em pé, pés na largura do quadril, joelhos levemente soltos.", mec:"Contraia os glúteos com força por 3 segundos, sem empurrar o quadril para frente, e relaxe.", dica:"Solte o ar durante a contração."},
+  "agachamento-smith": {pos:"Barra apoiada na parte de cima das costas, pés um pouco à frente da linha da barra, na largura dos ombros.", mec:"Desça levando o quadril para trás até onde for confortável e suba empurrando o chão, sem travar os joelhos.", dica:"Joelhos sempre na direção dos pés, sem cair para dentro."},
+  "leg-press": {pos:"Costas e quadril bem apoiados, pés na largura do quadril no meio da plataforma.", mec:"Desça a plataforma controlando e empurre de volta sem travar os joelhos.", dica:"Pare antes dos joelhos encostarem na barriga. Solte o ar ao empurrar."},
+  "cadeira-extensora": {pos:"Sentada, costas apoiadas, joelho alinhado ao eixo da máquina, rolo acima do tornozelo.", mec:"Estenda as pernas, segure 1 seg em cima e desça devagar.", dica:"Não deixe o peso bater embaixo."},
+  "cadeira-abdutora": {pos:"Sentada com as costas apoiadas e as almofadas na lateral dos joelhos.", mec:"Abra as pernas, segure 1 seg e volte controlando.", dica:"Tronco parado, sem balançar para ajudar."},
+  "pull-through": {pos:"Em pé, de costas para a polia baixa, corda passando entre as pernas. Pés um pouco mais abertos que o quadril, dois passos à frente da polia.", mec:"Leve o quadril para trás com os joelhos levemente dobrados e as costas retas, até sentir alongar atrás da coxa. Volte empurrando o quadril para frente e contraia o glúteo no final.", dica:"Termine em pé e alinhada, sem jogar o quadril para frente nem arquear a lombar. Quem trabalha é o glúteo, não a lombar."},
+  "pallof-press": {pos:"Em pé, de lado para a polia na altura do peito, pés na largura dos ombros, puxador junto ao peito.", mec:"Estenda os braços à frente, segure 2 seg sem deixar o corpo girar e volte.", dica:"Quanto mais longe da polia, mais difícil."},
+  "puxada-aberta": {pos:"Sentada, coxas presas no apoio, pegada aberta na barra.", mec:"Puxe a barra até a altura do queixo levando os cotovelos para baixo e volte controlando.", dica:"Peito aberto, sem jogar o tronco para trás."},
+  "remada-baixa-triangulo": {pos:"Sentada, pés apoiados, joelhos levemente dobrados, coluna alta.", mec:"Puxe o triângulo até a barriga juntando as escápulas e volte estendendo os braços.", dica:"O tronco não balança: quem puxa são as costas."},
+  "supino-maquina": {pos:"Costas apoiadas, pegadores na altura do meio do peito.", mec:"Empurre à frente sem travar os cotovelos e volte devagar.", dica:"Ombros encaixados para trás e para baixo."},
+  "crucifixo-invertido-maquina": {pos:"Sentada de frente para o encosto, braços estendidos à frente segurando os pegadores.", mec:"Abra os braços para trás juntando as escápulas e volte controlando.", dica:"Cotovelos levemente dobrados e fixos. Ajuda muito a postura."},
+  "face-pull": {pos:"Em pé, de frente para a polia alta, corda na altura do rosto.", mec:"Puxe a corda em direção ao rosto abrindo os cotovelos para os lados e volte.", dica:"Pense em 'abrir o peito' no final."},
+  "elevacao-lateral": {pos:"Sentada no banco com encosto, halteres ao lado do corpo.", mec:"Eleve os braços pelas laterais até a altura dos ombros e desça devagar.", dica:"Cotovelos levemente dobrados, sem subir os ombros."},
+  "rosca-martelo": {pos:"Em pé ou sentada, halteres ao lado do corpo com as palmas voltadas uma para a outra.", mec:"Dobre os cotovelos levando os halteres aos ombros e desça devagar.", dica:"Cotovelos colados ao corpo."},
+  "triceps-polia": {pos:"Em pé, de frente para a polia alta, cotovelos junto ao corpo.", mec:"Estenda os cotovelos empurrando a barra ou a corda para baixo e volte até 90°.", dica:"Só o antebraço se mexe."},
+  "prancha-lateral": {pos:"Deitada de lado, cotovelo abaixo do ombro, joelhos dobrados ou pernas estendidas.", mec:"Eleve o quadril formando uma linha reta e segure pelo tempo indicado. Troque de lado.", dica:"Comece com os joelhos apoiados e não prenda a respiração."},
+  "stiff-halteres": {pos:"Em pé, halteres à frente das coxas, joelhos levemente soltos.", mec:"Leve o quadril para trás deslizando os halteres pelas pernas até alongar atrás da coxa e volte contraindo o glúteo.", dica:"Costas retas e halteres perto das pernas."},
+  "cadeira-flexora": {pos:"Sentada, joelho alinhado ao eixo, rolo atrás do tornozelo, apoio da coxa ajustado sem apertar a barriga.", mec:"Dobre os joelhos puxando o rolo para baixo e volte devagar.", dica:"Mantenha o quadril encostado no banco."},
+  "agachamento-bulgaro": {pos:"Um pé à frente e o peito do outro pé apoiado no banco atrás; uma mão em um apoio fixo.", mec:"Desça dobrando o joelho da frente até a coxa ficar quase paralela ao chão e suba.", dica:"Use o apoio sempre: o equilíbrio muda na gestação."},
+  "coice-polia": {pos:"Em pé, de frente para a polia baixa, tornozeleira presa, mãos apoiadas na máquina.", mec:"Leve a perna para trás estendendo o quadril, segure 1 seg e volte.", dica:"Sem arquear a lombar: o movimento é pequeno e no glúteo."},
+  "remada-unilateral": {pos:"Uma mão e o joelho do mesmo lado apoiados no banco, tronco paralelo ao chão.", mec:"Puxe o halter em direção ao quadril e desça devagar.", dica:"Barriga solta e confortável. Se incomodar, faça em pé com apoio na mão."},
+  "cardio-liss-a": {pos:"Bike ou esteira com leve inclinação.", mec:"Ritmo constante e leve por 15 min.", dica:"Teste da fala: você precisa conseguir conversar."}
+};
+
+const EVAL_CATS = [
+  {key:"energia", label:"Energia", hint:"1 = muito baixa · 5 = muito alta"},
+  {key:"humor", label:"Humor", hint:"1 = muito ruim · 5 = muito bom"},
+  {key:"sono", label:"Sono", hint:"1 = muito ruim · 5 = muito bom"},
+  {key:"stress", label:"Estresse", hint:"1 = semana tranquila · 5 = muito estressada"},
+  {key:"dor", label:"Dor ou desconforto", hint:"1 = nenhuma · 5 = muita"}
+];
+
+const TOTAL_SEMANAS = 13;
+
+let state = {
+  peso: 70,
+  _currentTreino: "A",
+  _currentWeek: 1,
+  _evalWeek: 1,
+  evalNotas: {},
+  evalObs: {}
+};
+
+function keyFor(week, treino, slug){ return `w${week}-t${treino}-${slug}`; }
+
+function getLastLoad(treino, slug, week){
+  for (let w = week - 1; w >= 1; w--){
+    const k = keyFor(w, treino, slug);
+    if (state[k] && state[k].load) return state[k].load;
+  }
+  return '';
+}
+
+const LS_KEY = 'cecilia_c2_state';
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function loadLocal(){
+  try{ const raw = localStorage.getItem(LS_KEY); if (raw) Object.assign(state, JSON.parse(raw)); }catch(e){}
+}
+
+/* Firebase via REST (sem biblioteca externa) */
+const DB_URL = "https://helloradana-consultoria-default-rtdb.firebaseio.com";
+const ALUNO_ID = "cecilia-martin-c2"; /* Ciclo 2 — o histórico do Ciclo 1 continua no ID "cecilia-martin" */
+const STATE_URL = `${DB_URL}/alunos/${ALUNO_ID}/state.json`;
+
+let saveTimer = null, saveInFlight = false, savePendingAfterFlight = false;
+
+function persist(){
+  state._updated = new Date().toISOString();
+  saveLocal();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSaveToFirebase, 350);
+}
+
+function flushSaveToFirebase(){
+  if (saveInFlight){ savePendingAfterFlight = true; return; }
+  saveInFlight = true;
+  fetch(STATE_URL, {method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(state)})
+    .catch(()=>{ console.warn('Firebase offline — dados guardados no aparelho'); })
+    .finally(()=>{
+      saveInFlight = false;
+      if (savePendingAfterFlight){ savePendingAfterFlight = false; flushSaveToFirebase(); }
+    });
+}
+
+function loadFromFirebase(cb){
+  fetch(STATE_URL).then(r=>r.json()).then(val=>{
+    if (val) Object.assign(state, val);
+    cb && cb();
+  }).catch(()=>{ cb && cb(); });
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-' + btn.dataset.view).classList.add('active');
+    if (btn.dataset.view === 'avaliacao') renderDesempenho();
+  });
+});
+
+/* ── Desempenho: status de cada treino na semana ── */
+function statusTreino(w, t){
+  const exs = TREINOS[t].exercicios;
+  let feitos = 0;
+  exs.forEach(ex=>{ const s = state[keyFor(w, t, ex.slug)]; if (s && s.done) feitos++; });
+  const total = exs.length;
+  const st = feitos >= total * LIMITE_COMPLETO && feitos > 0 ? 'c' : (feitos > 0 ? 'p' : 'n');
+  return {st, feitos, total};
+}
+
+function resumoSemana(w){
+  let c = 0, p = 0, feitos = 0, total = 0;
+  const porTreino = {};
+  ORDEM.forEach(t=>{
+    const r = statusTreino(w, t);
+    porTreino[t] = r.st;
+    if (r.st === 'c') c++; else if (r.st === 'p') p++;
+    feitos += r.feitos; total += r.total;
+  });
+  return {c, p, feitos, total, porTreino};
+}
+
+function renderObjetivoLinha(){
+  document.getElementById('objetivoLinha').innerHTML = `<b>Objetivo do ciclo:</b> ${OBJETIVO_CICLO}`;
+}
+
+function renderSemanaCard(){
+  const w = state._currentWeek;
+  const r = resumoSemana(w);
+  const n = ORDEM.length;
+  const pct = r.total ? Math.round(r.feitos / r.total * 100) : 0;
+  const bolinhas = ORDEM.map(t=>`
+    <div class="bolinha-item">
+      <div class="bolinha ${r.porTreino[t] === 'n' ? '' : r.porTreino[t]}" aria-hidden="true"></div>
+      <div class="bolinha-nome">${TREINOS[t].curto}</div>
+    </div>`).join('');
+  document.getElementById('semanaCard').innerHTML = `
+    <div class="semana-topo">
+      <div class="semana-titulo">Sua semana</div>
+      <div class="semana-pct">${pct}% dos exercícios feitos</div>
+    </div>
+    <div class="semana-num">
+      <span class="big">${r.c}</span>
+      <span class="txt">de ${n} treinos completos${r.p ? ` · ${r.p} ${r.p === 1 ? 'parcial' : 'parciais'}` : ''}</span>
+    </div>
+    <div class="barra"><div class="c" style="width:${r.c / n * 100}%"></div><div class="p" style="width:${r.p / n * 100}%"></div></div>
+    <div class="bolinhas">${bolinhas}</div>
+    <div class="legenda">
+      <span><i class="leg-dot c"></i>Completo</span>
+      <span><i class="leg-dot p"></i>Parcial</span>
+      <span><i class="leg-dot"></i>A fazer</span>
+    </div>`;
+}
+
+function renderDesempenho(){
+  let ultima = state._currentWeek || 1;
+  for (let w = 1; w <= TOTAL_SEMANAS; w++){
+    const r = resumoSemana(w);
+    if (r.feitos > 0 && w > ultima) ultima = w;
+  }
+  let treinosFeitos = 0, feitos = 0, total = 0, seq = 0, melhorSeq = 0;
+  const linhas = [];
+  for (let w = 1; w <= TOTAL_SEMANAS; w++){
+    const r = resumoSemana(w);
+    const futura = w > ultima;
+    if (!futura){
+      treinosFeitos += r.c + r.p;
+      feitos += r.feitos; total += r.total;
+      if (r.c + r.p >= 3){ seq++; if (seq > melhorSeq) melhorSeq = seq; } else seq = 0;
+    }
+    const cels = ORDEM.map(t=>{
+      const cls = futura ? 'f' : (r.porTreino[t] === 'n' ? '' : r.porTreino[t]);
+      return `<div class="cel ${cls}"></div>`;
+    }).join('');
+    linhas.push(`<div class="grade-row"><span class="grade-sem ${w === state._currentWeek ? 'atual' : ''}">Sem ${w}</span>${cels}</div>`);
+  }
+  const pct = total ? Math.round(feitos / total * 100) : 0;
+  const cab = ORDEM.map(t=> `<span>${t}</span>`).join('');
+  document.getElementById('desempenho').innerHTML = `
+    <div class="objetivo-box">
+      <div class="objetivo-eyebrow">Objetivo do Ciclo 2</div>
+      <div class="objetivo-texto">${OBJETIVO_CICLO}</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">${treinosFeitos}</div><div class="lbl">treinos feitos no ciclo</div></div>
+      <div class="stat"><div class="big">${pct}%</div><div class="lbl">dos exercícios concluídos</div></div>
+      <div class="stat"><div class="big">${melhorSeq}</div><div class="lbl">semanas seguidas com os 3 treinos</div></div>
+    </div>
+    <div class="grade">
+      <div class="grade-row grade-head"><span></span>${cab}</div>
+      ${linhas.join('')}
+    </div>
+    <div class="legenda">
+      <span><i class="leg-sq" style="background:#1a1a1a"></i>Completo</span>
+      <span><i class="leg-sq" style="background:#a8a8a8"></i>Parcial</span>
+      <span><i class="leg-sq" style="background:#ececec"></i>Não feito</span>
+    </div>
+    <div class="grade-nota">Um treino fica <b>completo</b> quando todos os itens dele estão marcados, e <b>parcial</b> quando pelo menos um está. Treino parcial também conta: nos dias de pouca energia, Core + cardio já valem.</div>`;
+}
+
+/* ── Fase da semana ── */
+function faseSemana(w){
+  if (w === 1) return {titulo:"Começo do Ciclo 2", tag:"RPE 6-7", texto:"Use a última carga do Ciclo 1 como ponto de partida (aparece embaixo do campo de carga). Os treinos estão mais completos: conheça os exercícios novos com calma."};
+  if (w <= 8) return {titulo:"Manter com conforto", tag:"RPE 6-7", texto:"A meta é manter as cargas, não subir. Suba só se a série ficar fácil demais. Solte o ar no esforço e nunca prenda a respiração."};
+  if (w <= 12) return {titulo:"Ajustes da reta do 3º trimestre", tag:"RPE 6-7", texto:"Leg Press com amplitude menor. Se o equilíbrio ficar ruim, troque o Búlgaro pelo Afundo no Smith. Aumente o descanso sempre que precisar."};
+  return {titulo:"Semana leve + fotos", tag:"RPE 6", texto:"Use cerca de 20% menos carga. É a semana de tirar fotos e medidas para a próxima análise."};
+}
+
+function renderAvisoProgressao(){
+  const f = faseSemana(state._currentWeek);
+  document.getElementById('avisoProgressao').innerHTML = `
+    <div class="aviso-topo">
+      <div class="aviso-titulo">${f.titulo}</div>
+      <div class="aviso-tag">Sem ${state._currentWeek} · ${f.tag}</div>
+    </div>
+    <div class="aviso-texto">${f.texto}</div>`;
+}
+
+function renderWeekSwitchTreino(){
+  const el = document.getElementById('weekSwitchTreino');
+  el.innerHTML = '';
+  for (let w=1; w<=TOTAL_SEMANAS; w++){
+    const chip = document.createElement('div');
+    chip.className = 'week-chip' + (state._currentWeek === w ? ' active' : '');
+    chip.textContent = 'Sem ' + w;
+    chip.addEventListener('click', ()=>{
+      state._currentWeek = w;
+      persist();
+      renderWeekSwitchTreino();
+      renderSemanaCard();
+      renderAvisoProgressao();
+      renderExercicios();
+      updateSemanaPill();
+    });
+    el.appendChild(chip);
+  }
+}
+
+function renderTreinoSwitch(){
+  const el = document.getElementById('treinoSwitch');
+  el.innerHTML = '';
+  Object.keys(TREINOS).forEach(key=>{
+    const chip = document.createElement('div');
+    chip.className = 'treino-chip' + (state._currentTreino === key ? ' active' : '');
+    chip.textContent = TREINOS[key].label;
+    chip.addEventListener('click', ()=>{
+      state._currentTreino = key;
+      persist();
+      renderTreinoSwitch();
+      renderExercicios();
+    });
+    el.appendChild(chip);
+  });
+  document.getElementById('treinoSub').textContent = TREINOS[state._currentTreino].sub;
+}
+
+function subListHtml(ex){
+  return ex.subItems.map(sub=>`<div style="font-size:12.5px; color:var(--tinta-suave); margin: 6px 0; padding: 6px 0; border-bottom: 1px solid var(--linha);">
+      <span style="font-weight:500;">${sub.nome}</span> — ${sub.series}x${sub.reps}
+    </div>`).join('');
+}
+
+function renderExercicios(){
+  const treino = TREINOS[state._currentTreino];
+  const list = document.getElementById('exList');
+  list.innerHTML = '';
+  const week = state._currentWeek;
+  const treinoKey = state._currentTreino;
+
+  treino.exercicios.forEach(ex=>{
+    const k = keyFor(week, treinoKey, ex.slug);
+    const saved = state[k] || {done:false, load:""};
+    const loadValue = saved.load || getLastLoad(treinoKey, ex.slug, week);
+    if (!saved.load && loadValue){ state[k] = {done: saved.done, load: loadValue}; }
+    const reps = ex.reps;
+    const obs = ex.obs;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    if (ex.isCore){
+      card.innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="ex-nome">${ex.nome}</div>
+            <div class="ex-foco">Ativação · adaptado para a gestação · RPE 5-6</div>
+          </div>
+          <div class="check ${saved.done ? 'done' : ''}" data-key="${k}"></div>
+        </div>
+        <div style="margin-top:8px;">${subListHtml(ex)}</div>`;
+    } else {
+      card.innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="ex-nome">${ex.nome}</div>
+            <div class="ex-foco">${ex.foco}</div>${ex.tag ? `<div class="ex-tag">${ex.tag}</div>` : ''}
+          </div>
+          <div class="check ${saved.done ? 'done' : ''}" data-key="${k}"></div>
+        </div>
+        <div class="badges">
+          ${ex.series > 1 ? `<div class="badge">${ex.series} séries</div>` : ''}
+          <div class="badge">${reps}${/^[0-9]/.test(reps) && !/(min|seg|km)/.test(reps) ? ' reps' : ''}</div>
+          ${ex.descanso !== '—' ? `<div class="badge">${ex.descanso}</div>` : ''}
+          ${ex.rpe ? `<div class="badge">RPE ${ex.rpe}</div>` : ''}
+        </div>
+        ${obs ? `<div class="ex-obs">${obs}</div>` : ''}
+        ${ex.load ? `<div class="load-row">
+          <label>${ex.loadLabel || 'Carga:'}</label>
+          <input type="text" inputmode="decimal" placeholder="${ex.loadPh || 'kg'}" data-load="${k}" value="${loadValue}">
+        </div>` : ''}
+        ${ex.ref && week === 1 && !loadValue ? `<div class="ex-ref">Última carga do Ciclo 1: ${ex.ref.replace('.', ',')} kg</div>` : ''}`;
+    }
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('.check').forEach(chk=>{
+    chk.addEventListener('click', ()=>{
+      const k = chk.dataset.key;
+      const current = state[k] || {done:false, load:""};
+      current.done = !current.done;
+      state[k] = current;
+      chk.classList.toggle('done');
+      persist();
+      renderSemanaCard();
+    });
+  });
+
+  list.querySelectorAll('[data-load]').forEach(input=>{
+    input.addEventListener('input', ()=>{
+      const k = input.dataset.load;
+      const current = state[k] || {done:false, load:""};
+      current.load = input.value;
+      state[k] = current;
+      persist();
+    });
+  });
+}
+
+document.getElementById('btnSalvarTreino').addEventListener('click', ()=>{
+  persist();
+  showToast('Treino salvo!');
+});
+
+function renderGuia(){
+  const el = document.getElementById('guiaList');
+  el.innerHTML = '';
+  const vistos = {};
+  function addItem(slug, nome, foco){
+    const gSlug = /^cardio-liss/.test(slug) ? 'cardio-liss-a' : slug;
+    if (vistos[gSlug] || !GUIA[gSlug]) return;
+    vistos[gSlug] = true;
+    const g = GUIA[gSlug];
+    const div = document.createElement('div');
+    div.className = 'guia-item';
+    div.innerHTML = `
+      <div class="ex-nome" style="font-size:14px;">${nome}</div>
+      ${foco ? `<div class="ex-foco">${foco}</div>` : ''}
+      <div class="guia-parte">📍 Posicionamento</div>
+      <div class="guia-desc">${g.pos}</div>
+      <div class="guia-parte">⚙️ Mecânica do Movimento</div>
+      <div class="guia-desc">${g.mec}</div>
+      <div class="guia-parte">💡 Dica</div>
+      <div class="guia-desc">${g.dica}</div>`;
+    el.appendChild(div);
+  }
+  Object.values(TREINOS).forEach(treino=>{
+    treino.exercicios.forEach(ex=>{
+      if (ex.isCore) ex.subItems.forEach(sub=> addItem(sub.slug, sub.nome, 'Fortalecimento de Core'));
+      else addItem(ex.slug, ex.nome, ex.foco);
+    });
+  });
+}
+
+function renderWeekSwitch(){
+  const el = document.getElementById('weekSwitch');
+  el.innerHTML = '';
+  for (let w=1; w<=TOTAL_SEMANAS; w++){
+    const chip = document.createElement('div');
+    chip.className = 'week-chip' + (state._evalWeek === w ? ' active' : '');
+    chip.textContent = 'Sem ' + w;
+    chip.addEventListener('click', ()=>{
+      state._evalWeek = w;
+      persist();
+      renderWeekSwitch();
+      renderEvalCats();
+    });
+    el.appendChild(chip);
+  }
+}
+
+function renderEvalCats(){
+  const el = document.getElementById('evalCats');
+  el.innerHTML = '';
+  const weekKey = state._evalWeek;
+  const notas = (state.evalNotas && state.evalNotas[weekKey]) || {};
+
+  EVAL_CATS.forEach(cat=>{
+    const div = document.createElement('div');
+    div.className = 'eval-cat';
+    let scaleHtml = '';
+    for (let n=1; n<=5; n++){
+      const active = notas[cat.key] === n ? ' active' : '';
+      scaleHtml += `<div class="eval-dot${active}" data-cat="${cat.key}" data-val="${n}">${n}</div>`;
+    }
+    div.innerHTML = `<div class="eval-cat-name">${cat.label}</div><div class="eval-cat-hint">${cat.hint}</div><div class="eval-scale">${scaleHtml}</div>`;
+    el.appendChild(div);
+  });
+
+  el.querySelectorAll('.eval-dot').forEach(dot=>{
+    dot.addEventListener('click', ()=>{
+      const cat = dot.dataset.cat;
+      const val = parseInt(dot.dataset.val);
+      if (!state.evalNotas) state.evalNotas = {};
+      if (!state.evalNotas[weekKey]) state.evalNotas[weekKey] = {};
+      state.evalNotas[weekKey][cat] = val;
+      persist();
+      renderEvalCats();
+    });
+  });
+
+  document.getElementById('evalObs').value = (state.evalObs && state.evalObs[weekKey]) || '';
+}
+
+document.getElementById('evalObs').addEventListener('input', (e)=>{
+  const weekKey = state._evalWeek;
+  if (!state.evalObs) state.evalObs = {};
+  state.evalObs[weekKey] = e.target.value;
+  persist();
+});
+
+document.getElementById('btnSalvarAvaliacao').addEventListener('click', ()=>{
+  persist();
+  showToast('Avaliação salva!');
+});
+
+function renderPerfil(){
+  document.getElementById('pesoInput').value = state.peso != null ? state.peso : 70;
+}
+
+document.getElementById('pesoInput').addEventListener('input', (e)=>{
+  const val = parseFloat(e.target.value);
+  if (!isNaN(val)){ state.peso = val; persist(); }
+});
+
+document.getElementById('btnSalvarPerfil').addEventListener('click', ()=>{
+  const val = parseFloat(document.getElementById('pesoInput').value);
+  if (!isNaN(val)) state.peso = val;
+  persist();
+  showToast('Peso atualizado!');
+});
+
+function updateSemanaPill(){
+  document.getElementById('semanaPill').textContent = 'Semana ' + state._currentWeek;
+}
+
+function renderAll(){
+  if (!TREINOS[state._currentTreino]) state._currentTreino = "A";
+  renderGestacao();
+  renderObjetivoLinha();
+  renderWeekSwitchTreino();
+  renderSemanaCard();
+  renderAvisoProgressao();
+  renderTreinoSwitch();
+  renderExercicios();
+  renderGuia();
+  renderDesempenho();
+  renderWeekSwitch();
+  renderEvalCats();
+  renderPerfil();
+  updateSemanaPill();
+}
+
+/* Mostra o site mesmo se o Firebase demorar a responder (internet ruim) */
+let jaRenderizou = false;
+loadLocal();
+loadFromFirebase(()=>{ jaRenderizou = true; renderAll(); });
+setTimeout(()=>{ if (!jaRenderizou){ jaRenderizou = true; renderAll(); } }, 2500);
+</script>
+</body>
+</html>
